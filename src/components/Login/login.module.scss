@@ -91,7 +91,7 @@
     }
 
     & > input,
-    & input[type="password"] {
+    & input {
       border: 1px solid #ddd;
       border-radius: 4px;
       padding: 10px 13px;
@@ -116,7 +116,7 @@
   &__right__formPassword {
     display: flex;
 
-    input[type="password"] {
+    input {
       flex: 1;
       border-top-right-radius: 0;
       border-bottom-right-radius: 0;
@@ -124,6 +124,9 @@
   }
 
   &__right__showPasswordBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 56px;
     border: 1px solid #ddd;
     border-left: none;
@@ -183,5 +186,31 @@
       font-weight: 600;
       text-decoration: none;
     }
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .login {
+    grid-template-columns: 1fr;
+    align-content: flex-start;
+  }
+
+  .login__left {
+    justify-content: center;
+    background-color: transparent;
+    padding: 40px 16px;
+  }
+
+  .login__left__logo {
+    margin: 0;
+  }
+
+  .login__left__image,
+  .login__left__textBox {
+    display: none;
+  }
+
+  .login__right {
+    padding: 0 16px;
   }
 }

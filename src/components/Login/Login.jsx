@@ -2,8 +2,15 @@ import styles from "./login.module.scss";
 import LogoImage from "../../assets/images/logo.png";
 import LoginHeroImage from "../../assets/images/login-hero.png";
 import EyeIcon from "../../assets/images/icon-eye-light.svg";
+import EyeBlockedIcon from "../../assets/images/icon-eye-blocked.svg";
+import { useState } from "react";
 
 const LoginPage = () => {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [remeberMe, setRememberMe] = useState(false);
+
   return (
     <div className={styles.login}>
       <section className={styles.login__left}>
@@ -29,8 +36,10 @@ const LoginPage = () => {
             <input
               type="email"
               id="login-email-address"
-              value={""}
-              onChange={() => {}}
+              value={email}
+              onChange={(e) => {
+                setEmail(e.target.value);
+              }}
               placeholder="Enter your email"
             />
           </div>
@@ -41,14 +50,15 @@ const LoginPage = () => {
             </label>
             <div className={styles.login__right__formPassword}>
               <input
-                type="password"
+                type={showPassword ? "text" : "password"}
                 id="login-passsword"
-                value={""}
-                onChange={() => {}}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter your password"
               />
-              <button className={styles.login__right__showPasswordBtn}>
-                <img src={EyeIcon} alt="show password" />
+              <button className={styles.login__right__showPasswordBtn} onClick={() => setShowPassword((old) => !old)}>
+                {!showPassword && <img src={EyeIcon} alt="show password" />}
+                {showPassword && <img src={EyeBlockedIcon} alt="show password" />}
               </button>
             </div>
             <div className={styles.login__right__formPassword__under}>
