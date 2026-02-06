@@ -9,7 +9,7 @@ const LoginPage = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [remeberMe, setRememberMe] = useState(false);
+  const [rememberMe, setRememberMe] = useState(false);
 
   return (
     <div className={styles.login}>
@@ -63,7 +63,18 @@ const LoginPage = () => {
             </div>
             <div className={styles.login__right__formPassword__under}>
               <div className={styles.login__right__rememberMe}>
-                <input type="checkbox" id="login-remember-me" />
+                <input
+                  type="checkbox"
+                  id="login-remember-me"
+                  value={rememberMe}
+                  onChange={(e) => {
+                    if (e.target.checked) {
+                      setRememberMe(true);
+                    } else {
+                      setRememberMe(false);
+                    }
+                  }}
+                />
                 <label htmlFor="login-remember-me">Remember me</label>
               </div>
 
